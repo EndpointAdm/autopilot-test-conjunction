@@ -1,0 +1,47 @@
+{
+    "consecutive_passes": 0,
+    "cycle_id": "EXAMPLE-2026-12-30-01",
+    "device": "LAB-LAPTOP-01 (fictional example)",
+    "evidence_links": [],
+    "failures": [
+        {
+            "evidence": "Agent screenshot + IME logs (attach real links in production use)",
+            "observation": "ESP stalled past timeout with Legacy LOB Suite in progress (fictional example).",
+            "phase": "ESP device preparation",
+            "suspected_cause": "Matches gate watch list: LOB MSI + reboot + unknown detection scored NO-GO before the cycle."
+        }
+    ],
+    "fixes": [
+        "Remove Legacy LOB Suite from blocking set; move post-desktop",
+        "Re-gate, then re-run cycle unattended"
+    ],
+    "phases": [
+        {
+            "duration_seconds": 180,
+            "name": "Boot OSDCloud ISO via JetKVM",
+            "notes": "ISO mounted, WinPE reached",
+            "status": "PASS"
+        },
+        {
+            "duration_seconds": 720,
+            "name": "Windows install",
+            "notes": "",
+            "status": "PASS"
+        },
+        {
+            "duration_seconds": 300,
+            "name": "OOBE -> pre-provisioning",
+            "notes": "Windows key x5, pre-provisioning started",
+            "status": "PASS"
+        },
+        {
+            "duration_seconds": 2700,
+            "name": "ESP device preparation",
+            "notes": "Stalled; agent stopped and captured screen + logs instead of looping",
+            "status": "FAIL"
+        }
+    ],
+    "started_at": "2026-12-30T09:00:00-05:00",
+    "touches": 0,
+    "verdict": "FAIL"
+}
